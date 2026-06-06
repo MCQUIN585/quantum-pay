@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>QuantumPay</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-  :root { --bg:#060910; --surface:#0d1424; --border:#1e2d45; --accent:#3b82f6; --accent2:#06b6d4; --text:#e2e8f0; --muted:#64748b; --success:#10b981; }
+  :root{--bg:#060910;--surface:#0d1424;--border:#1e2d45;--accent:#3b82f6;--accent2:#06b6d4;--text:#e2e8f0;--muted:#64748b;--success:#10b981;}
   *{margin:0;padding:0;box-sizing:border-box;}
   body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow-x:hidden;}
   .grid{position:fixed;inset:0;background-image:linear-gradient(rgba(59,130,246,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,0.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
@@ -36,7 +37,8 @@
   .secure{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:16px;font-size:11px;color:#334155;font-family:'Space Mono',monospace;}
   .secure-dot{width:5px;height:5px;border-radius:50%;background:#10b981;box-shadow:0 0 6px #10b981;}
   .qr-block{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center;margin-bottom:16px;}
-  .qr-addr{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);word-break:break-all;line-height:1.6;}
+  #qrcode{display:flex;justify-content:center;margin:10px 0;padding:10px;background:white;border-radius:10px;width:fit-content;margin:10px auto;}
+  .qr-addr{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);word-break:break-all;line-height:1.6;margin-top:10px;}
   .copy-btn{background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);color:var(--accent);padding:8px 20px;border-radius:8px;font-family:'Space Mono',monospace;font-size:11px;cursor:pointer;margin-top:12px;}
   .success{text-align:center;padding:20px 0;}
   .success-icon{font-size:64px;margin-bottom:16px;}
@@ -45,9 +47,7 @@
 </style>
 </head>
 <body>
-<div class="grid"></div>
-<div class="orb"></div>
-<div class="orb2"></div>
+<div class="grid"></div><div class="orb"></div><div class="orb2"></div>
 <div class="card">
   <div class="logo">Quantum<span>Pay</span></div>
   <div id="screen-main">
@@ -58,10 +58,7 @@
     </div>
     <div class="desc-block">
       <div class="desc-icon">🚗</div>
-      <div>
-        <div class="desc-label">Описание</div>
-        <div class="desc-text">Предоплата за аренду автомобиля</div>
-      </div>
+      <div><div class="desc-label">Описание</div><div class="desc-text">Предоплата за аренду автомобиля</div></div>
     </div>
     <div class="wallet-title">Выберите кошелёк</div>
     <div class="wallets">
@@ -75,8 +72,8 @@
   </div>
   <div id="screen-qr" style="display:none">
     <div class="qr-block">
-      <div style="font-size:56px;margin-bottom:10px;">▣</div>
-      <div style="font-family:'Space Mono',monospace;font-size:11px;color:#3b82f6;margin-bottom:10px;">Получите 20 USDT TRC-20</div>
+      <div style="font-family:'Space Mono',monospace;font-size:11px;color:#3b82f6;margin-bottom:12px;">Получите 20 USDT TRC-20</div>
+      <div id="qrcode"></div>
       <div class="qr-addr">TNJrW3ZtA6J2qoVYaqKzcLCU3DoYLCFZr9</div>
       <div style="font-size:11px;color:var(--muted);margin-top:8px;">Отсканируйте QR вашим кошельком</div>
       <button class="copy-btn" onclick="copyAddr()">Скопировать адрес</button>
@@ -105,6 +102,7 @@
     tronlink:`tronlinkoutside://pull.activity?param=${encodeURIComponent(JSON.stringify({action:'sendToken',to:WALLET,amount:AMOUNT*1000000,tokenId:'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t'}))}`,
     metamask:`https://metamask.app.link/send/${WALLET}@728126428?value=${AMOUNT*1e6}`,
   };
+  new QRCode(document.getElementById('qrcode'),{text:WALLET,width:180,height:180,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
   function selectWallet(id,el){selected=id;document.querySelectorAll('.wallet-btn').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');document.getElementById('payBtn').disabled=false;}
   function show(id){['screen-main','screen-qr','screen-success'].forEach(s=>document.getElementById(s).style.display='none');document.getElementById(id).style.display='block';}
   function handlePay(){if(!selected)return;if(selected==='qr'){show('screen-qr');return;}window.location.href=LINKS[selected];setTimeout(()=>show('screen-success'),2500);}
