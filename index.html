@@ -6,637 +6,109 @@
 <title>QuantumPay</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #060910;
-    --surface: #0d1424;
-    --surface2: #111827;
-    --border: #1e2d45;
-    --accent: #3b82f6;
-    --accent2: #06b6d4;
-    --text: #e2e8f0;
-    --muted: #64748b;
-    --success: #10b981;
-    --warning: #f59e0b;
-    --error: #ef4444;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-
-  /* Grid background */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
-    background-size: 40px 40px;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .glow-orb {
-    position: fixed;
-    width: 500px;
-    height: 500px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%);
-    top: -100px;
-    right: -100px;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .container {
-    max-width: 900px;
-    margin: auto;
-    padding: 30px 20px;
-    position: relative;
-    z-index: 1;
-  }
-
-  /* Header */
-  header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 20px 0 50px;
-  }
-
-  .logo {
-    font-family: 'Space Mono', monospace;
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--accent);
-    letter-spacing: -0.5px;
-  }
-
-  .logo span { color: var(--accent2); }
-
-  .badge {
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    background: rgba(59,130,246,0.1);
-    border: 1px solid rgba(59,130,246,0.3);
-    color: var(--accent);
-    padding: 5px 12px;
-    border-radius: 20px;
-  }
-
-  /* Hero */
-  .hero {
-    text-align: center;
-    padding: 20px 0 60px;
-  }
-
-  .hero-tag {
-    display: inline-block;
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    color: var(--accent2);
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-    opacity: 0.8;
-  }
-
-  .hero h1 {
-    font-size: clamp(36px, 6vw, 58px);
-    font-weight: 600;
-    line-height: 1.1;
-    margin-bottom: 16px;
-    letter-spacing: -1.5px;
-  }
-
-  .hero h1 em {
-    font-style: normal;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .hero p {
-    color: var(--muted);
-    font-size: 17px;
-    font-weight: 300;
-    max-width: 500px;
-    margin: 0 auto;
-    line-height: 1.7;
-  }
-
-  /* Main card */
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 36px;
-    margin-bottom: 20px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(59,130,246,0.4), transparent);
-  }
-
-  .card-title {
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 28px;
-  }
-
-  .field {
-    margin-bottom: 20px;
-  }
-
-  label {
-    display: block;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--muted);
-    margin-bottom: 8px;
-    letter-spacing: 0.3px;
-  }
-
-  input, textarea {
-    width: 100%;
-    padding: 14px 16px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 15px;
-    transition: border-color 0.2s, box-shadow 0.2s;
-    outline: none;
-  }
-
-  input:focus, textarea:focus {
-    border-color: rgba(59,130,246,0.5);
-    box-shadow: 0 0 0 3px rgba(59,130,246,0.08);
-  }
-
-  input::placeholder { color: #334155; }
-
-  .amount-wrap {
-    position: relative;
-  }
-
-  .amount-wrap input {
-    padding-right: 70px;
-    font-family: 'Space Mono', monospace;
-    font-size: 22px;
-    letter-spacing: -0.5px;
-  }
-
-  .currency-badge {
-    position: absolute;
-    right: 14px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    color: var(--accent2);
-    background: rgba(6,182,212,0.1);
-    border: 1px solid rgba(6,182,212,0.2);
-    padding: 4px 8px;
-    border-radius: 6px;
-  }
-
-  /* Button */
-  .pay-btn {
-    width: 100%;
-    padding: 16px;
-    background: linear-gradient(135deg, var(--accent), #1d4ed8);
-    color: white;
-    border: none;
-    border-radius: 12px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.25s;
-    position: relative;
-    overflow: hidden;
-    margin-top: 8px;
-  }
-
-  .pay-btn::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-
-  .pay-btn:hover::after { opacity: 1; }
-  .pay-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,99,235,0.35); }
-  .pay-btn:active { transform: translateY(0); }
-  .pay-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-
-  /* Result card */
-  .result-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 36px;
-    margin-bottom: 20px;
-    display: none;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .result-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(16,185,129,0.5), transparent);
-  }
-
-  .result-card.visible { display: block; animation: fadeIn 0.4s ease; }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .result-title {
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--success);
-    margin-bottom: 24px;
-  }
-
-  .result-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--border);
-    gap: 20px;
-  }
-
-  .result-row:last-of-type { border-bottom: none; }
-
-  .result-label {
-    font-size: 12px;
-    color: var(--muted);
-    font-weight: 500;
-    letter-spacing: 0.3px;
-    min-width: 100px;
-  }
-
-  .result-value {
-    font-family: 'Space Mono', monospace;
-    font-size: 13px;
-    color: var(--text);
-    word-break: break-all;
-    text-align: right;
-  }
-
-  .copy-btn {
-    background: rgba(59,130,246,0.1);
-    border: 1px solid rgba(59,130,246,0.2);
-    color: var(--accent);
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 11px;
-    font-family: 'Space Mono', monospace;
-    cursor: pointer;
-    transition: all 0.2s;
-    white-space: nowrap;
-    margin-left: 10px;
-    flex-shrink: 0;
-  }
-
-  .copy-btn:hover { background: rgba(59,130,246,0.2); }
-
-  /* Status badge */
-  .status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-
-  .status-dot {
-    width: 7px; height: 7px;
-    border-radius: 50%;
-  }
-
-  .status-waiting { background: rgba(245,158,11,0.12); color: var(--warning); border: 1px solid rgba(245,158,11,0.25); }
-  .status-waiting .status-dot { background: var(--warning); box-shadow: 0 0 6px var(--warning); animation: pulse 1.5s infinite; }
-  .status-confirming { background: rgba(59,130,246,0.12); color: var(--accent); border: 1px solid rgba(59,130,246,0.25); }
-  .status-confirming .status-dot { background: var(--accent); animation: pulse 1.5s infinite; }
-  .status-finished { background: rgba(16,185,129,0.12); color: var(--success); border: 1px solid rgba(16,185,129,0.25); }
-  .status-finished .status-dot { background: var(--success); }
-  .status-error { background: rgba(239,68,68,0.12); color: var(--error); border: 1px solid rgba(239,68,68,0.25); }
-  .status-error .status-dot { background: var(--error); }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
-
-  .check-btn {
-    width: 100%;
-    padding: 13px;
-    background: transparent;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s;
-    margin-top: 20px;
-  }
-
-  .check-btn:hover { background: var(--surface2); border-color: rgba(59,130,246,0.3); }
-
-  /* Error message */
-  .error-msg {
-    background: rgba(239,68,68,0.08);
-    border: 1px solid rgba(239,68,68,0.2);
-    color: var(--error);
-    padding: 14px 16px;
-    border-radius: 12px;
-    font-size: 14px;
-    margin-top: 16px;
-    display: none;
-  }
-
-  /* Info grid */
-  .info-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-bottom: 20px;
-  }
-
-  .info-item {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px;
-    text-align: center;
-  }
-
-  .info-icon { font-size: 22px; margin-bottom: 8px; }
-  .info-label { font-size: 11px; color: var(--muted); font-weight: 500; }
-  .info-val { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--text); margin-top: 2px; }
-
-  footer {
-    text-align: center;
-    padding: 40px 0 20px;
-    color: var(--muted);
-    font-size: 13px;
-    font-family: 'Space Mono', monospace;
-  }
-
-  /* Spinner */
-  .spinner {
-    display: inline-block;
-    width: 16px; height: 16px;
-    border: 2px solid rgba(255,255,255,0.3);
-    border-top-color: white;
-    border-radius: 50%;
-    animation: spin 0.7s linear infinite;
-    vertical-align: middle;
-    margin-right: 8px;
-  }
-
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  @media (max-width: 600px) {
-    .info-grid { grid-template-columns: 1fr; }
-    .card, .result-card { padding: 24px; }
-    .hero h1 { font-size: 32px; }
-  }
+  :root { --bg:#060910; --surface:#0d1424; --border:#1e2d45; --accent:#3b82f6; --accent2:#06b6d4; --text:#e2e8f0; --muted:#64748b; --success:#10b981; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow-x:hidden;}
+  .grid{position:fixed;inset:0;background-image:linear-gradient(rgba(59,130,246,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,0.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+  .orb{position:fixed;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,0.07) 0%,transparent 70%);top:-150px;right:-150px;pointer-events:none;z-index:0;}
+  .orb2{position:fixed;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,0.05) 0%,transparent 70%);bottom:-100px;left:-100px;pointer-events:none;z-index:0;}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:36px 32px;width:100%;max-width:420px;position:relative;z-index:1;overflow:hidden;margin:24px;}
+  .card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(59,130,246,0.5),transparent);}
+  .logo{font-family:'Space Mono',monospace;font-size:18px;font-weight:700;color:var(--accent);margin-bottom:28px;}
+  .logo span{color:var(--accent2);}
+  .amount-block{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;margin-bottom:20px;}
+  .amount-label{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+  .amount-val{font-family:'Space Mono',monospace;font-size:48px;font-weight:700;background:linear-gradient(135deg,#3b82f6,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;}
+  .amount-cur{font-family:'Space Mono',monospace;font-size:14px;color:var(--muted);margin-top:6px;}
+  .desc-block{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:24px;display:flex;align-items:flex-start;gap:12px;}
+  .desc-icon{font-size:20px;flex-shrink:0;margin-top:2px;}
+  .desc-label{font-size:11px;color:var(--muted);font-family:'Space Mono',monospace;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
+  .desc-text{font-size:14px;color:var(--text);font-weight:500;line-height:1.4;}
+  .wallet-title{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+  .wallets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px;}
+  .wallet-btn{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px 10px;text-align:center;cursor:pointer;transition:all 0.2s;color:#94a3b8;font-size:12px;font-weight:500;font-family:'DM Sans',sans-serif;}
+  .wallet-btn:hover{border-color:rgba(59,130,246,0.4);background:rgba(59,130,246,0.05);color:var(--text);transform:translateY(-1px);}
+  .wallet-btn.selected{border-color:var(--accent);background:rgba(59,130,246,0.1);color:var(--text);}
+  .wallet-btn span{display:block;font-size:22px;margin-bottom:5px;}
+  .btn{width:100%;padding:18px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:white;border:none;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:17px;font-weight:700;cursor:pointer;transition:all 0.25s;}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(37,99,235,0.45);}
+  .btn:disabled{opacity:0.4;cursor:not-allowed;transform:none;}
+  .secure{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:16px;font-size:11px;color:#334155;font-family:'Space Mono',monospace;}
+  .secure-dot{width:5px;height:5px;border-radius:50%;background:#10b981;box-shadow:0 0 6px #10b981;}
+  .qr-block{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center;margin-bottom:16px;}
+  .qr-addr{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);word-break:break-all;line-height:1.6;}
+  .copy-btn{background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);color:var(--accent);padding:8px 20px;border-radius:8px;font-family:'Space Mono',monospace;font-size:11px;cursor:pointer;margin-top:12px;}
+  .success{text-align:center;padding:20px 0;}
+  .success-icon{font-size:64px;margin-bottom:16px;}
+  .success-title{font-family:'Space Mono',monospace;font-size:14px;color:var(--success);letter-spacing:2px;margin-bottom:8px;}
+  .success-sub{color:var(--muted);font-size:13px;line-height:1.6;}
 </style>
 </head>
 <body>
-
-<div class="glow-orb"></div>
-
-<div class="container">
-
-  <header>
-    <div class="logo">Quantum<span>Pay</span></div>
-    <div class="badge">USDT TRC20</div>
-  </header>
-
-  <section class="hero">
-    <div class="hero-tag">// Крипто-платежи</div>
-    <h1>Принимайте<br><em>USDT TRC20</em><br>без посредников</h1>
-  </section>
-
-  <div class="info-grid">
-    <div class="info-item">
-      <div class="info-icon">⚡</div>
-      <div class="info-label">Сеть</div>
-      <div class="info-val">TRON</div>
+<div class="grid"></div>
+<div class="orb"></div>
+<div class="orb2"></div>
+<div class="card">
+  <div class="logo">Quantum<span>Pay</span></div>
+  <div id="screen-main">
+    <div class="amount-block">
+      <div class="amount-label">Сума к приёму средств</div>
+      <div class="amount-val">20</div>
+      <div class="amount-cur">USDT · TRC-20</div>
     </div>
-    <div class="info-item">
-      <div class="info-icon">🔒</div>
-      <div class="info-label">Протокол</div>
-      <div class="info-val">TRC-20</div>
-    </div>
-    <div class="info-item">
-      <div class="info-icon">💠</div>
-      <div class="info-label">Токен</div>
-      <div class="info-val">USDT</div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-title">// Новый платёж</div>
-
-    <div class="field">
-      <label>Сумма</label>
-      <div class="amount-wrap">
-        <input type="number" id="amount" placeholder="0.00" min="1" step="0.01">
-        <span class="currency-badge">USDT</span>
+    <div class="desc-block">
+      <div class="desc-icon">🚗</div>
+      <div>
+        <div class="desc-label">Описание</div>
+        <div class="desc-text">Предоплата за аренду автомобиля</div>
       </div>
     </div>
-
-    <div class="field">
-      <label>Описание (необязательно)</label>
-      <input type="text" id="description" placeholder="Например: Оплата заказа #123">
+    <div class="wallet-title">Выберите кошелёк</div>
+    <div class="wallets">
+      <div class="wallet-btn" onclick="selectWallet('trust',this)"><span>🛡️</span>Trust Wallet</div>
+      <div class="wallet-btn" onclick="selectWallet('tronlink',this)"><span>🦁</span>TronLink</div>
+      <div class="wallet-btn" onclick="selectWallet('metamask',this)"><span>🦊</span>MetaMask</div>
+      <div class="wallet-btn" onclick="selectWallet('qr',this)"><span>📷</span>QR / Вручную</div>
     </div>
-
-    <button class="pay-btn" id="payBtn" onclick="createPayment()">
-      Создать платёж
-    </button>
-
-    <div class="error-msg" id="errorMsg"></div>
+    <button class="btn" id="payBtn" onclick="handlePay()" disabled>Принять платёж</button>
+    <div class="secure"><span class="secure-dot"></span>Безопасная транзакция · TRON Network</div>
   </div>
-
-  <!-- Результат -->
-  <div class="result-card" id="resultCard">
-    <div class="card-title result-title">// Платёж создан</div>
-
-    <div class="result-row">
-      <span class="result-label">ID платежа</span>
-      <span class="result-value" id="res-id">—</span>
+  <div id="screen-qr" style="display:none">
+    <div class="qr-block">
+      <div style="font-size:56px;margin-bottom:10px;">▣</div>
+      <div style="font-family:'Space Mono',monospace;font-size:11px;color:#3b82f6;margin-bottom:10px;">Получите 20 USDT TRC-20</div>
+      <div class="qr-addr">TNJrW3ZtA6J2qoVYaqKzcLCU3DoYLCFZr9</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:8px;">Отсканируйте QR вашим кошельком</div>
+      <button class="copy-btn" onclick="copyAddr()">Скопировать адрес</button>
     </div>
-
-    <div class="result-row">
-      <span class="result-label">Адрес</span>
-      <div style="display:flex; align-items:center; flex:1; justify-content:flex-end;">
-        <span class="result-value" id="res-address" style="font-size:11px;">—</span>
-        <button class="copy-btn" onclick="copyAddress()">copy</button>
-      </div>
+    <div class="desc-block">
+      <div class="desc-icon">🚗</div>
+      <div><div class="desc-label">Описание</div><div class="desc-text">Предоплата за аренду автомобиля</div></div>
     </div>
-
-    <div class="result-row">
-      <span class="result-label">К оплате</span>
-      <span class="result-value" id="res-amount">—</span>
-    </div>
-
-    <div class="result-row">
-      <span class="result-label">Статус</span>
-      <span id="res-status">—</span>
-    </div>
-
-    <button class="check-btn" onclick="checkStatus()">
-      Проверить статус
-    </button>
+    <button class="btn" onclick="show('screen-main')">Принять платёж</button>
   </div>
-
-  <footer>© 2026 QuantumPay &nbsp;·&nbsp; Powered by NOWPayments</footer>
+  <div id="screen-success" style="display:none">
+    <div class="success">
+      <div class="success-icon">✅</div>
+      <div class="success-title">ЗАПРОС ОТПРАВЛЕН</div>
+      <div class="success-sub">Подтвердите транзакцию в вашем кошельке.<br>После подтверждения платёж будет обработан.</div>
+    </div>
+  </div>
 </div>
-
 <script>
-  let currentPaymentId = null;
-
-  function showError(msg) {
-    const el = document.getElementById('errorMsg');
-    el.textContent = msg;
-    el.style.display = 'block';
-  }
-
-  function hideError() {
-    document.getElementById('errorMsg').style.display = 'none';
-  }
-
-  function statusBadge(status) {
-    const map = {
-      waiting:     ['waiting',     '⏳ Ожидание'],
-      confirming:  ['confirming',  '🔄 Подтверждение'],
-      confirmed:   ['confirming',  '✅ Подтверждён'],
-      finished:    ['finished',    '✅ Завершён'],
-      failed:      ['error',       '❌ Ошибка'],
-      expired:     ['error',       '⏰ Истёк'],
-    };
-    const [cls, label] = map[status] || ['error', status];
-    return `<span class="status-pill status-${cls}">
-      <span class="status-dot"></span>${label}
-    </span>`;
-  }
-
-  async function createPayment() {
-    hideError();
-    const amount = document.getElementById('amount').value;
-    const description = document.getElementById('description').value;
-
-    if (!amount || parseFloat(amount) <= 0) {
-      showError('Введите корректную сумму');
-      return;
-    }
-
-    const btn = document.getElementById('payBtn');
-    btn.disabled = true;
-    btn.innerHTML = '<span class="spinner"></span>Создание платежа...';
-
-    try {
-      const res = await fetch('/api/create-payment', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ amount, description })
-      });
-
-      const data = await res.json();
-
-      if (data.error) {
-        showError('Ошибка: ' + data.error);
-        return;
-      }
-
-      currentPaymentId = data.payment_id;
-
-      document.getElementById('res-id').textContent = data.payment_id;
-      document.getElementById('res-address').textContent = data.pay_address;
-      document.getElementById('res-amount').textContent = data.pay_amount + ' USDT';
-      document.getElementById('res-status').innerHTML = statusBadge(data.status);
-
-      const rc = document.getElementById('resultCard');
-      rc.classList.add('visible');
-      rc.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-    } catch (e) {
-      showError('Не удалось подключиться к серверу. Проверьте, что сервер запущен.');
-    } finally {
-      btn.disabled = false;
-      btn.innerHTML = 'Создать платёж';
-    }
-  }
-
-  async function checkStatus() {
-    if (!currentPaymentId) return;
-
-    const btn = document.querySelector('.check-btn');
-    btn.disabled = true;
-    btn.textContent = 'Проверка...';
-
-    try {
-      const res = await fetch(`/api/payment-status/${currentPaymentId}`);
-      const data = await res.json();
-      document.getElementById('res-status').innerHTML = statusBadge(data.status);
-    } catch (e) {
-      showError('Ошибка проверки статуса');
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Проверить статус';
-    }
-  }
-
-  function copyAddress() {
-    const addr = document.getElementById('res-address').textContent;
-    navigator.clipboard.writeText(addr).then(() => {
-      const btn = document.querySelector('.copy-btn');
-      btn.textContent = 'ok ✓';
-      setTimeout(() => btn.textContent = 'copy', 1500);
-    });
-  }
+  const WALLET='TNJrW3ZtA6J2qoVYaqKzcLCU3DoYLCFZr9';
+  const AMOUNT=20;
+  const MEMO=encodeURIComponent('Предоплата за аренду автомобиля');
+  let selected=null;
+  const LINKS={
+    trust:`trust://send?asset=TRC20_USDT&address=${WALLET}&amount=${AMOUNT}&memo=${MEMO}`,
+    tronlink:`tronlinkoutside://pull.activity?param=${encodeURIComponent(JSON.stringify({action:'sendToken',to:WALLET,amount:AMOUNT*1000000,tokenId:'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t'}))}`,
+    metamask:`https://metamask.app.link/send/${WALLET}@728126428?value=${AMOUNT*1e6}`,
+  };
+  function selectWallet(id,el){selected=id;document.querySelectorAll('.wallet-btn').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');document.getElementById('payBtn').disabled=false;}
+  function show(id){['screen-main','screen-qr','screen-success'].forEach(s=>document.getElementById(s).style.display='none');document.getElementById(id).style.display='block';}
+  function handlePay(){if(!selected)return;if(selected==='qr'){show('screen-qr');return;}window.location.href=LINKS[selected];setTimeout(()=>show('screen-success'),2500);}
+  function copyAddr(){navigator.clipboard.writeText(WALLET).then(()=>{const b=document.querySelector('.copy-btn');b.textContent='Скопировано ✓';setTimeout(()=>b.textContent='Скопировать адрес',1500);});}
 </script>
-
 </body>
 </html>
